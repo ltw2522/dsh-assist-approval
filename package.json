@@ -1,0 +1,41 @@
+{
+  "name": "dsh-assist-approval",
+  "version": "0.1.1",
+  "description": "帮我审批：在 DSH 权限模式里加第四个档位，让模型代为审批危险命令，模型拒绝或不可用时才回到人工确认。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "permission",
+    "approval"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-0 <0.4.0-0",
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
